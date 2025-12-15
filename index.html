@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Text to Video AI</title>
+</head>
+<body>
+  <h2>Text to Video Generator</h2>
+
+  <textarea id="prompt" rows="4" cols="50"
+    placeholder="Describe your video..."></textarea><br><br>
+
+  <button onclick="generate()">Generate Video</button>
+
+  <p id="status"></p>
+  <video id="video" controls width="400"></video>
+
+  <script>
+    async function generate() {
+      document.getElementById("status").innerText = "Generating...";
+
+      const res = await fetch(
+        "https://video-ai-backend-server.onrender.com/api/generate",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            prompt: document.getElementById("prompt").value
+          })
+        }
+      );
+
+      const data = await res.json();
+
+      if (data.videoUrl) {
+        document.getElementById("video").src = data.videoUrl;
+        document.getElementById("status").innerText = "Done ✅";
+      } else {
+        document.getElementById("status").innerText = "Error ❌";
+      }
+    }
+  </script>
+</body>
+</html>
